@@ -34,8 +34,14 @@ plugins {
 }
 
 // This should match the folder name of the project, or else IDEA may complain (see https://youtrack.jetbrains.com/issue/IDEA-317606)
-rootProject.name = 'tessera'
-include('common')
-include('neoforge')
-include('fabric')
-include('datagen')
+rootProject.name = 'chromatica'
+include('base-common')
+include('base-neoforge')
+include('base-fabric')
+include('model-smithing-gen') //base optional for render types
+include('sounds-gen') //Requires base
+include('language-gen') //independent
+include('loot-gen') //Requires base (at least currently has no features without base, but could be made optional in the future)
+include('tags-gen') //base optional for properties, but common tags & duplicate item tags works
+include('fabricated-conditions') //independent
+include('recipe-gen') //independent

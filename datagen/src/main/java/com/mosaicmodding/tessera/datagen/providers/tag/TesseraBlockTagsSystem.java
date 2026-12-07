@@ -26,6 +26,7 @@ public abstract class TesseraBlockTagsSystem extends BlockTagsProvider {
         super(output, lookupProvider, modId, existingFileHelper);
     }
 
+    //TODO make base optional
     public void addTagsFromBlockProperties(Set<Supplier<Block>> blocks) {
         var blockList = sorted(blocks);
         for (Block block : blockList) {

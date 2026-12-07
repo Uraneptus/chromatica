@@ -11,13 +11,13 @@ configurations {
 }
 
 dependencies {
-    compileOnly(project(':common')) {
+    compileOnly(project(':base-common')) {
         capabilities {
             requireCapability "$group:$mod_id"
         }
     }
-    commonJava project(path: ':common', configuration: 'commonJava')
-    commonResources project(path: ':common', configuration: 'commonResources')
+    commonJava project(path: ':base-common', configuration: 'commonJava')
+    commonResources project(path: ':base-common', configuration: 'commonResources')
 }
 
 tasks.named('compileJava', JavaCompile) {
