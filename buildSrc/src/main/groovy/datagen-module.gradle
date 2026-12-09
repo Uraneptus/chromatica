@@ -14,17 +14,17 @@ neoForge {
     runs {
         data {
             data()
-            systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
+            systemProperty('neoforge.enabledGameTestNamespaces', project.mod_id)
             ideName = "${project.moduleName} Data"
             gameDirectory = file('../run')
             systemProperty 'forge.logging.console.level', 'debug'
 
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('../datagen/src/main/generated/').getAbsolutePath(), '--existing', file('../datagen/src/main/resources/').getAbsolutePath()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('/src/main/generated/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
     }
 
     mods {
-        "${mod_id}" {
+        "${project.mod_id}" {
             sourceSet sourceSets.main
         }
     }

@@ -22,3 +22,11 @@ build
 eclipse
 run
 runs
+
+/fabricated-conditions/src/main/generated/
+/language-gen/src/main/generated/
+/loot-gen/src/main/generated/
+/model-smithing-gen/src/main/generated/
+/recipe-gen/src/main/generated/
+/sounds-gen/src/main/generated/
+/tags-gen/src/main/generated/
