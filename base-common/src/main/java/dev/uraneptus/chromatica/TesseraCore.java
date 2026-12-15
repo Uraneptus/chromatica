@@ -7,8 +7,8 @@ import org.slf4j.LoggerFactory;
 import java.util.ServiceLoader;
 
 public class TesseraCore {
-    public static final String ID = "tessera_datagen";
-    public static final String NAME = "Tessera";
+    public static final String ID = "chromatica";
+    public static final String NAME = "Chromatica";
     public static final Logger LOG = LoggerFactory.getLogger(NAME);
 
     public static final TesseraPlatHelper PLAT_HELPER = load(TesseraPlatHelper.class);

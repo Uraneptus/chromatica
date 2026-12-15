@@ -5,9 +5,7 @@ plugins {
 
 base {
     archivesName = "${mod_id}-${project.name}"
-    if (System.getenv("BUILD_NUMBER") != null) {
-        version = "${version}-${System.getenv("BUILD_NUMBER")}"
-    }
+    version = "${minecraft_version}-${version}"
 }
 
 java {
@@ -108,17 +106,18 @@ publishing {
             from components.java
         }
     }
+}
+
+def mavenUrl =  project.version.toString().toLowerCase().endsWith('snapshot') ? "https://maven.uuid.gg/snapshots" : "https://maven.uuid.gg/releases"
+publishing {
     repositories {
         maven {
-            name = "Mosaic-Modding-Maven"
-            url = System.getenv("MM_MAVEN_URL")
+            name = "Maven"
+            url = mavenUrl
 
-            credentials(HttpHeaderCredentials) {
-                name = "X-Custom-Auth-Key"
-                value = System.getenv("AUTH_KEY_SECRET")
-            }
-            authentication {
-                header(HttpHeaderAuthentication)
+            credentials {
+                username = System.getenv("MAVEN_UPLOAD_USERNAME")
+                password = System.getenv("MAVEN_UPLOAD_PASSWORD")
             }
         }
     }
