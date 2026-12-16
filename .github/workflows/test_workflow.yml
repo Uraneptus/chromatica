@@ -2,6 +2,39 @@ name: Deploy Snapshot to Maven
 
 on:
   workflow_dispatch:
+    inputs:
+      base:
+        description: Publish all base modules
+        type: boolean
+        default: false
+      model_smithing_gen:
+        description: Publish model-smithing-gen
+        type: boolean
+        default: false
+      sounds_gen:
+        description: Publish sounds-gen
+        type: boolean
+        default: false
+      language_gen:
+        description: Publish language-gen
+        type: boolean
+        default: false
+      loot_gen:
+        description: Publish loot-gen
+        type: boolean
+        default: false
+      tags_gen:
+        description: Publish tags-gen
+        type: boolean
+        default: false
+      fabricated_conditions:
+        description: Publish fabricated-conditions
+        type: boolean
+        default: false
+      recipe_gen:
+        description: Publish recipe-gen
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,18 +62,44 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.gradle/caches
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle.properties') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/build.gradle', '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
 
       - name: Set environment variables
         run: |
-          echo "AUTH_KEY_SECRET=${{ secrets.AUTH_KEY_SECRET }}" >> $GITHUB_ENV
-          echo "MM_MAVEN_URL=https://maven.mosaicmodding.com/snapshot/" >> $GITHUB_ENV
+          echo "MAVEN_UPLOAD_USERNAME=${{ secrets.MAVEN_UPLOAD_USERNAME }}" >> $GITHUB_ENV
+          echo "MAVEN_UPLOAD_PASSWORD=${{ secrets.MAVEN_UPLOAD_PASSWORD }}" >> $GITHUB_ENV
 
       # Build mod files
       - name: Build with Gradle
         run: ./gradlew build
 
-      - name: Publish Fabricated
-        run: ./gradlew :fabricated-conditions:publish
+      - name: Publish selected module
+        env:
+          PUBLISH_BASE: ${{ inputs.base }}
+          PUBLISH_MODEL_SMITHING_GEN: ${{ inputs.model_smithing_gen }}
+          PUBLISH_SOUNDS_GEN: ${{ inputs.sounds_gen }}
+          PUBLISH_LANGUAGE_GEN: ${{ inputs.language_gen }}
+          PUBLISH_LOOT_GEN: ${{ inputs.loot_gen }}
+          PUBLISH_TAGS_GEN: ${{ inputs.tags_gen }}
+          PUBLISH_FABRICATED_CONDITIONS: ${{ inputs.fabricated_conditions }}
+          PUBLISH_RECIPE_GEN: ${{ inputs.recipe_gen }}
+        run: |
+          tasks=()
+          if [[ "$PUBLISH_BASE" == "true" ]]; then
+            tasks+=(":base-common:publish" ":base-neoforge:publish" ":base-fabric:publish")
+          fi
+          if [[ "$PUBLISH_MODEL_SMITHING_GEN" == "true" ]]; then tasks+=(":model-smithing-gen:publish"); fi
+          if [[ "$PUBLISH_SOUNDS_GEN" == "true" ]]; then tasks+=(":sounds-gen:publish"); fi
+          if [[ "$PUBLISH_LANGUAGE_GEN" == "true" ]]; then tasks+=(":language-gen:publish"); fi
+          if [[ "$PUBLISH_LOOT_GEN" == "true" ]]; then tasks+=(":loot-gen:publish"); fi
+          if [[ "$PUBLISH_TAGS_GEN" == "true" ]]; then tasks+=(":tags-gen:publish"); fi
+          if [[ "$PUBLISH_FABRICATED_CONDITIONS" == "true" ]]; then tasks+=(":fabricated-conditions:publish"); fi
+          if [[ "$PUBLISH_RECIPE_GEN" == "true" ]]; then tasks+=(":recipe-gen:publish"); fi
+
+          if [[ ${#tasks[@]} -eq 0 ]]; then
+            echo "Select at least one module to publish." >&2
+            exit 1
+          fi
+          ./gradlew "${tasks[@]}"
