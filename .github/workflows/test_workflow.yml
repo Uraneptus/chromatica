@@ -1,4 +1,4 @@
-name: Deploy Snapshot to Maven
+name: Deploy Modules
 
 on:
   workflow_dispatch:
