@@ -132,6 +132,16 @@ public class ChromaticaBlockStateSmithTypes {
     });
 
     /**
+     * Generates a carpet blockstate.
+     */
+    public static ChromaticaBlockStateSmith<Block> CARPET_BLOCK = new ChromaticaBlockStateSmith<>(Block.class, (block, provider) -> {
+        var name = provider.getBlockName(block);
+        var textureName = provider.getBlockTexture(name.replace("_carpet", ""));
+        var model = provider.models().carpet(name, textureName);
+        provider.simpleBlock(block, model);
+    });
+
+    /**
      * Generates a redstone lamp based block model and state.
      */
     public static ChromaticaBlockStateSmith<Block> LAMP_BLOCK = new ChromaticaBlockStateSmith<>(Block.class, (block, provider) -> {

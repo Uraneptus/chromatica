@@ -72,6 +72,11 @@ public final class ChromaticaBlockModelProvider extends BlockModelProvider imple
         return super.getExistingFile(modified);
     }
 
+    public ModelFile.UncheckedModelFile getUncheckedFile(ResourceLocation path) {
+        var modified = ChromaticaModelSmithingCommons.modifyModelParentPath(path);
+        return new ModelFile.UncheckedModelFile(modified);
+    }
+
     public BlockModelBuilder withExistingParent(Block block, ResourceLocation parent, String textureName) {
         String name = getBlockName(block);
         ResourceLocation texture = getBlockTexture(name);
