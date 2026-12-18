@@ -1,1 +1,2 @@
-- requires base (in code optional, but must compile with it)
+# Tags
+Currently, requires base. That might change in the future
