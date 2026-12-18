@@ -48,13 +48,13 @@ public class ChromaticaDatagenBlockData {
         return this;
     }
 
-    public ChromaticaDatagenBlockData addTag(BlockItemTagBundle key) {
+    public ChromaticaDatagenBlockData addTag(ChromaticaBlockItemTagBundle key) {
         addTag(key.blockTag());
         return this;
     }
 
-    public final ChromaticaDatagenBlockData addTags(BlockItemTagBundle... blockTagKeys) {
-        for (BlockItemTagBundle key : blockTagKeys) {
+    public final ChromaticaDatagenBlockData addTags(ChromaticaBlockItemTagBundle... blockTagKeys) {
+        for (ChromaticaBlockItemTagBundle key : blockTagKeys) {
             addTag(key.blockTag());
         }
         return this;

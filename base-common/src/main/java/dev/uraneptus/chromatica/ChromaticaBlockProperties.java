@@ -150,13 +150,13 @@ public class ChromaticaBlockProperties extends BlockBehaviour.Properties {
     }
 
     @DatagenOnly
-    public ChromaticaBlockProperties addTag(BlockItemTagBundle tag) {
+    public ChromaticaBlockProperties addTag(ChromaticaBlockItemTagBundle tag) {
         addDatagenData(d -> d.addTag(tag));
         return this;
     }
 
     @DatagenOnly
-    public final ChromaticaBlockProperties addTags(BlockItemTagBundle... tags) {
+    public final ChromaticaBlockProperties addTags(ChromaticaBlockItemTagBundle... tags) {
         addDatagenData(d -> d.addTags(tags));
         return this;
     }
