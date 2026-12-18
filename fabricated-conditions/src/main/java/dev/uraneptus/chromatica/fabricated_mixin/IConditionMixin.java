@@ -1,4 +1,4 @@
-package dev.uraneptus.chromatica.mixin;
+package dev.uraneptus.chromatica.fabricated_mixin;
 
 import dev.uraneptus.chromatica.ConvertibleCondition;
 import net.neoforged.neoforge.common.conditions.ICondition;

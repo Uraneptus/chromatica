@@ -1,4 +1,4 @@
-package dev.uraneptus.chromatica.mixin;
+package dev.uraneptus.chromatica.fabricated_mixin;
 
 import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
