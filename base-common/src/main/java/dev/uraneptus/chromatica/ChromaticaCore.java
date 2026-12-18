@@ -1,17 +1,17 @@
 package dev.uraneptus.chromatica;
 
-import dev.uraneptus.chromatica.platform.TesseraPlatHelper;
+import dev.uraneptus.chromatica.platform.ChromaticaPlatHelper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ServiceLoader;
 
-public class TesseraCore {
+public class ChromaticaCore {
     public static final String ID = "chromatica";
     public static final String NAME = "Chromatica";
     public static final Logger LOG = LoggerFactory.getLogger(NAME);
 
-    public static final TesseraPlatHelper PLAT_HELPER = load(TesseraPlatHelper.class);
+    public static final ChromaticaPlatHelper PLAT_HELPER = load(ChromaticaPlatHelper.class);
 
     public static void init() {}
 

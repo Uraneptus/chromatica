@@ -17,14 +17,14 @@ import java.util.function.Supplier;
 /**
  * Lazy sound type similar to what neoforge has, and it provides hooks for when each individual block sound is played.
  */
-public class TesseraSoundType extends SoundType {
+public class ChromaticaSoundType extends SoundType {
     private final Supplier<SoundEvent> breakSound;
     private final Supplier<SoundEvent> stepSound;
     private final Supplier<SoundEvent> placeSound;
     private final Supplier<SoundEvent> hitSound;
     private final Supplier<SoundEvent> fallSound;
 
-    public TesseraSoundType(float volumeIn, float pitchIn, Supplier<SoundEvent> breakSoundIn, Supplier<SoundEvent> stepSoundIn, Supplier<SoundEvent> placeSoundIn, Supplier<SoundEvent> hitSoundIn, Supplier<SoundEvent> fallSoundIn) {
+    public ChromaticaSoundType(float volumeIn, float pitchIn, Supplier<SoundEvent> breakSoundIn, Supplier<SoundEvent> stepSoundIn, Supplier<SoundEvent> placeSoundIn, Supplier<SoundEvent> hitSoundIn, Supplier<SoundEvent> fallSoundIn) {
         super(volumeIn, pitchIn, null, null, null, null, null);
         this.breakSound = breakSoundIn;
         this.stepSound = stepSoundIn;
@@ -37,28 +37,28 @@ public class TesseraSoundType extends SoundType {
      * Called by mixin injection when the block broken sound plays in
      * <p>{@link net.minecraft.client.renderer.LevelRenderer#levelEvent(int, BlockPos, int)}
      */
-    public void onPlayBreakSound(Level level, Player player, BlockPos pos, BlockState state, TesseraSoundType.EquivalentEffectSoundAcceptor acceptor) {
+    public void onPlayBreakSound(Level level, Player player, BlockPos pos, BlockState state, ChromaticaSoundType.EquivalentEffectSoundAcceptor acceptor) {
     }
 
     /**
      * Called by mixin injection when an entity triggers the block step sound in
      * <p>{@link Entity#playStepSound(BlockPos, BlockState)}
      */
-    public void onPlayStepSound(Level level, Entity entity, BlockPos pos, BlockState state, TesseraSoundType.EquivalentEffectSoundAcceptor acceptor) {
+    public void onPlayStepSound(Level level, Entity entity, BlockPos pos, BlockState state, ChromaticaSoundType.EquivalentEffectSoundAcceptor acceptor) {
     }
 
     /**
      * Called by mixin injection when a player triggers the block place sound in
      * <p>{@link net.minecraft.world.item.BlockItem#place(BlockPlaceContext)}
      */
-    public void onPlayPlaceSound(Level level, Player player, BlockPos pos, TesseraSoundType.EquivalentEffectSoundAcceptor acceptor) {
+    public void onPlayPlaceSound(Level level, Player player, BlockPos pos, ChromaticaSoundType.EquivalentEffectSoundAcceptor acceptor) {
     }
 
     /**
      * Called by mixin injection when the block breaking progress sound is played in
      * <p> {@link net.minecraft.client.multiplayer.MultiPlayerGameMode#continueDestroyBlock(BlockPos, Direction)}
      */
-    public void onPlayHitSound(Level level, Player player, BlockPos pos, TesseraSoundType.EquivalentEffectSoundAcceptor acceptor) {
+    public void onPlayHitSound(Level level, Player player, BlockPos pos, ChromaticaSoundType.EquivalentEffectSoundAcceptor acceptor) {
 
     }
 
@@ -66,7 +66,7 @@ public class TesseraSoundType extends SoundType {
      * Called by mixin injection when an entity plays the fall sound in
      * <p> {@link LivingEntity#playBlockFallSound()}
      */
-    public void onPlayFallSound(Level level, LivingEntity entity, BlockPos pos, TesseraSoundType.EquivalentEffectSoundAcceptor acceptor) {
+    public void onPlayFallSound(Level level, LivingEntity entity, BlockPos pos, ChromaticaSoundType.EquivalentEffectSoundAcceptor acceptor) {
     }
 
     @Override

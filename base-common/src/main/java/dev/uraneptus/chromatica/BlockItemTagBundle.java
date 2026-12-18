@@ -7,9 +7,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 
-public record BlockItemTagKey(TagKey<Item> itemTag, TagKey<Block> blockTag) {
+public record BlockItemTagBundle(TagKey<Item> itemTag, TagKey<Block> blockTag) {
 
-    public BlockItemTagKey(ResourceLocation id) {
+    public BlockItemTagBundle(ResourceLocation id) {
         this(TagKey.create(Registries.ITEM, id), TagKey.create(Registries.BLOCK, id));
     }
 

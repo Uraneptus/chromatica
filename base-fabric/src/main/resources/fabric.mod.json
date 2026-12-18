@@ -16,10 +16,10 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.uraneptus.chromatica.TesseraFabric"
+      "dev.uraneptus.chromatica.ChromaticaFabric"
     ],
     "client": [
-      "dev.uraneptus.chromatica.TesseraFabricClient"
+      "dev.uraneptus.chromatica.ChromaticaFabricClient"
     ]
   },
   "mixins": [

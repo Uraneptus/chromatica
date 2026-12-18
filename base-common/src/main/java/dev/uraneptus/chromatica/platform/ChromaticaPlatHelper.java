@@ -1,5 +1,5 @@
 package dev.uraneptus.chromatica.platform;
 
-public interface TesseraPlatHelper {
+public interface ChromaticaPlatHelper {
     boolean isDuringDatagen();
 }

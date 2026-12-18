@@ -1,6 +1,6 @@
 package dev.uraneptus.chromatica.mixin;
 
-import dev.uraneptus.chromatica.sound.TesseraSoundType;
+import dev.uraneptus.chromatica.sound.ChromaticaSoundType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -34,7 +34,7 @@ public class LevelRendererMixin {
             locals = LocalCapture.CAPTURE_FAILSOFT
     )
     private void tessera$CallExtendedBreakSound(int pType, BlockPos pPos, int pData, CallbackInfo ci, RandomSource randomSource, BlockState blockState, SoundType soundType) {
-        if (soundType instanceof TesseraSoundType extendedSoundType) {
+        if (soundType instanceof ChromaticaSoundType extendedSoundType) {
             extendedSoundType.onPlayBreakSound(level, minecraft.player, pPos, blockState,
                     ((event, volume, pitch) -> level.playLocalSound(
                             pPos,

@@ -1,11 +1,12 @@
 package dev.uraneptus.chromatica.api;
 
-import dev.uraneptus.chromatica.TesseraBlockProperties;
+import dev.uraneptus.chromatica.ChromaticaBlockProperties;
 import net.minecraft.client.renderer.RenderType;
 
-public class TesseraFabricClientUtil {
+public class ChromaticaFabricClientUtil {
 
-    public static RenderType parseRenderType(TesseraBlockProperties.BlockRenderType type) {
+    //TODO
+    public static RenderType parseRenderType(ChromaticaBlockProperties.BlockRenderType type) {
         return switch (type) {
             case CUTOUT -> RenderType.cutout();
             case CUTOUT_MIPPED, CUTOUT_MIPPED_ALL -> RenderType.cutoutMipped();

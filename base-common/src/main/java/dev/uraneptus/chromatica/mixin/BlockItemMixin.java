@@ -1,7 +1,7 @@
 package dev.uraneptus.chromatica.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import dev.uraneptus.chromatica.sound.TesseraSoundType;
+import dev.uraneptus.chromatica.sound.ChromaticaSoundType;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
@@ -17,7 +17,7 @@ public class BlockItemMixin {
 
     @Inject(method = "place", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"))
     private void tessera$CallExtendedPlaceSound(BlockPlaceContext pContext, CallbackInfoReturnable<InteractionResult> cir, @Local SoundType soundType) {
-        if (soundType instanceof TesseraSoundType extendedSoundType) {
+        if (soundType instanceof ChromaticaSoundType extendedSoundType) {
             var level = pContext.getLevel();
             var player = pContext.getPlayer();
             var pos = pContext.getClickedPos();

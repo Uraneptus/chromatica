@@ -1,7 +1,7 @@
 package dev.uraneptus.chromatica.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import dev.uraneptus.chromatica.sound.TesseraSoundType;
+import dev.uraneptus.chromatica.sound.ChromaticaSoundType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.SoundType;
@@ -17,7 +17,7 @@ public class EntityMixin {
     @SuppressWarnings("UnreachableCode")
     @Inject(method = "playStepSound", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"))
     private void tessera$CallExtendedStepSound(BlockPos pos, BlockState state, CallbackInfo ci, @Local SoundType soundType) {
-        if (soundType instanceof TesseraSoundType extendedSoundType) {
+        if (soundType instanceof ChromaticaSoundType extendedSoundType) {
             Entity entity = ((Entity) (Object) this);
             extendedSoundType.onPlayStepSound(entity.level(), entity, pos, state,
                     ((event, volume, pitch) -> entity.playSound(

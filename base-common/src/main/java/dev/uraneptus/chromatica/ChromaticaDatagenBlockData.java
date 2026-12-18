@@ -12,9 +12,9 @@ import java.util.List;
 
 @SuppressWarnings("UnusedReturnValue")
 @DatagenOnly
-public class TesseraDatagenBlockData {
+public class ChromaticaDatagenBlockData {
 
-    private static HashMap<TesseraBlockProperties, TesseraDatagenBlockData> DATAGEN_DATA_CACHE;
+    private static HashMap<ChromaticaBlockProperties, ChromaticaDatagenBlockData> DATAGEN_DATA_CACHE;
 
     private final List<TagKey<Block>> tags = new ArrayList<>();
 
@@ -22,46 +22,46 @@ public class TesseraDatagenBlockData {
     public boolean noLootDatagen = false;
     public boolean lootDropSelf = false;
 
-    public static TesseraDatagenBlockData copyDatagenDataFrom(TesseraBlockProperties from, TesseraBlockProperties to) {
+    public static ChromaticaDatagenBlockData copyDatagenDataFrom(ChromaticaBlockProperties from, ChromaticaBlockProperties to) {
         var copy = getDatagenData(from).copy();
         return DATAGEN_DATA_CACHE.put(to, copy);
     }
 
-    public static TesseraDatagenBlockData getDatagenData(TesseraBlockProperties properties) {
-        if (!TesseraCore.PLAT_HELPER.isDuringDatagen()) {
+    public static ChromaticaDatagenBlockData getDatagenData(ChromaticaBlockProperties properties) {
+        if (!ChromaticaCore.PLAT_HELPER.isDuringDatagen()) {
             throw new UnsupportedOperationException("Cannot access datagen data outside of datagen");
         }
         if (DATAGEN_DATA_CACHE == null) {
             DATAGEN_DATA_CACHE = new HashMap<>();
         }
-        return DATAGEN_DATA_CACHE.computeIfAbsent(properties, p -> new TesseraDatagenBlockData());
+        return DATAGEN_DATA_CACHE.computeIfAbsent(properties, p -> new ChromaticaDatagenBlockData());
     }
 
-    public TesseraDatagenBlockData addTag(TagKey<Block> blockTagKey) {
+    public ChromaticaDatagenBlockData addTag(TagKey<Block> blockTagKey) {
         tags.add(blockTagKey);
         return this;
     }
 
     @SafeVarargs
-    public final TesseraDatagenBlockData addTags(TagKey<Block>... blockTagKeys) {
+    public final ChromaticaDatagenBlockData addTags(TagKey<Block>... blockTagKeys) {
         tags.addAll(Arrays.asList(blockTagKeys));
         return this;
     }
 
-    public TesseraDatagenBlockData addTag(BlockItemTagKey key) {
+    public ChromaticaDatagenBlockData addTag(BlockItemTagBundle key) {
         addTag(key.blockTag());
         return this;
     }
 
-    public final TesseraDatagenBlockData addTags(BlockItemTagKey... blockTagKeys) {
-        for (BlockItemTagKey key : blockTagKeys) {
+    public final ChromaticaDatagenBlockData addTags(BlockItemTagBundle... blockTagKeys) {
+        for (BlockItemTagBundle key : blockTagKeys) {
             addTag(key.blockTag());
         }
         return this;
     }
 
-    public TesseraDatagenBlockData copy() {
-        TesseraDatagenBlockData copy = new TesseraDatagenBlockData();
+    public ChromaticaDatagenBlockData copy() {
+        ChromaticaDatagenBlockData copy = new ChromaticaDatagenBlockData();
         copy.tags.addAll(tags);
         copy.renderType = renderType;
         copy.noLootDatagen = noLootDatagen;
@@ -73,45 +73,45 @@ public class TesseraDatagenBlockData {
         return tags;
     }
 
-    public TesseraDatagenBlockData needsPickaxe() {
+    public ChromaticaDatagenBlockData needsPickaxe() {
         return addTag(BlockTags.MINEABLE_WITH_PICKAXE);
     }
 
-    public TesseraDatagenBlockData needsAxe() {
+    public ChromaticaDatagenBlockData needsAxe() {
         return addTag(BlockTags.MINEABLE_WITH_AXE);
     }
 
-    public TesseraDatagenBlockData needsShovel() {
+    public ChromaticaDatagenBlockData needsShovel() {
         return addTag(BlockTags.MINEABLE_WITH_SHOVEL);
     }
 
-    public TesseraDatagenBlockData needsHoe() {
+    public ChromaticaDatagenBlockData needsHoe() {
         return addTag(BlockTags.MINEABLE_WITH_HOE);
     }
 
-    public TesseraDatagenBlockData needsStone() {
+    public ChromaticaDatagenBlockData needsStone() {
         return addTag(BlockTags.NEEDS_STONE_TOOL);
     }
 
-    public TesseraDatagenBlockData needsIron() {
+    public ChromaticaDatagenBlockData needsIron() {
         return addTag(BlockTags.NEEDS_IRON_TOOL);
     }
 
-    public TesseraDatagenBlockData needsDiamond() {
+    public ChromaticaDatagenBlockData needsDiamond() {
         return addTag(BlockTags.NEEDS_DIAMOND_TOOL);
     }
 
-    public TesseraDatagenBlockData setRenderType(TesseraBlockProperties.BlockRenderType renderType) {
+    public ChromaticaDatagenBlockData setRenderType(ChromaticaBlockProperties.BlockRenderType renderType) {
         this.renderType = renderType.getLocation();
         return this;
     }
 
-    public TesseraDatagenBlockData noLootDatagen() {
+    public ChromaticaDatagenBlockData noLootDatagen() {
         noLootDatagen = true;
         return this;
     }
 
-    public TesseraDatagenBlockData lootDropSelf() {
+    public ChromaticaDatagenBlockData lootDropSelf() {
         lootDropSelf = true;
         return this;
     }

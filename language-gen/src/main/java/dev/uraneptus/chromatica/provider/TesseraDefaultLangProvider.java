@@ -1,10 +1,9 @@
-package com.mosaicmodding.tessera.datagen.providers;
+package dev.uraneptus.chromatica.provider;
 
-import com.mosaicmodding.tessera.TesseraDatagen;
+import dev.uraneptus.chromatica.Main;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -68,7 +67,7 @@ public class TesseraDefaultLangProvider extends LanguageProvider {
             var supplied = entry.get();
             var key = registry.getKey(supplied);
             if (key == null) {
-                TesseraDatagen.DATAGEN_LOGGER.error("Registry key for {} of registry {} is null. Translation was not generated!", supplied, registry);
+                Main.DATAGEN_LOGGER.error("Registry key for {} of registry {} is null. Translation was not generated!", supplied, registry);
                 continue;
             }
             var path = key.getPath();

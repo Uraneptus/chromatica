@@ -2,10 +2,10 @@ package dev.uraneptus.chromatica;
 
 import net.fabricmc.api.ModInitializer;
 
-public class TesseraFabric implements ModInitializer {
+public class ChromaticaFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        TesseraCore.init();
+        ChromaticaCore.init();
     }
 }

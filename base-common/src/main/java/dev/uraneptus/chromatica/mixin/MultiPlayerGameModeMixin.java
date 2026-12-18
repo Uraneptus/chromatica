@@ -1,7 +1,7 @@
 package dev.uraneptus.chromatica.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import dev.uraneptus.chromatica.sound.TesseraSoundType;
+import dev.uraneptus.chromatica.sound.ChromaticaSoundType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -20,7 +20,7 @@ public class MultiPlayerGameModeMixin {
 
     @Inject(method = "continueDestroyBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/sounds/SoundManager;play(Lnet/minecraft/client/resources/sounds/SoundInstance;)V"))
     private void tessera$CallExtendedStepSound(BlockPos pos, Direction direction, CallbackInfoReturnable<Boolean> cir, @Local SoundType soundType) {
-        if (soundType instanceof TesseraSoundType extendedSoundType) {
+        if (soundType instanceof ChromaticaSoundType extendedSoundType) {
             var minecraft = Minecraft.getInstance();
             extendedSoundType.onPlayHitSound(minecraft.level, minecraft.player, pos,
                     ((event, volume, pitch) -> minecraft.getSoundManager().play(

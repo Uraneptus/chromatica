@@ -8,7 +8,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 @SuppressWarnings("unused")
-public abstract class RegistryReadyBlockSoundType extends TesseraSoundType {
+public abstract class RegistryReadyBlockSoundType extends ChromaticaSoundType {
 
     protected final Supplier<SoundEvent> breakSound;
     protected final Supplier<SoundEvent> stepSound;

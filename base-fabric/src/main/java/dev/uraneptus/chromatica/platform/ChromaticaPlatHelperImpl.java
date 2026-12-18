@@ -1,6 +1,6 @@
 package dev.uraneptus.chromatica.platform;
 
-public class TesseraPlatHelperImpl implements TesseraPlatHelper {
+public class ChromaticaPlatHelperImpl implements ChromaticaPlatHelper {
     @Override
     public boolean isDuringDatagen() {
         return false;

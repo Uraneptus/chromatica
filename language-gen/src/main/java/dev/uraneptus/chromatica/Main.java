@@ -1,5 +1,8 @@
 package dev.uraneptus.chromatica;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class Main {
-    //SOON tm
+    public static final Logger DATAGEN_LOGGER = LoggerFactory.getLogger("Chromatica/Language");
 }
