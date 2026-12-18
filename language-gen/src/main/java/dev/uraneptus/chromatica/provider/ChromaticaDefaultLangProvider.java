@@ -14,9 +14,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.function.*;
 
-public class TesseraDefaultLangProvider extends LanguageProvider {
+public class ChromaticaDefaultLangProvider extends LanguageProvider {
 
-    public TesseraDefaultLangProvider(PackOutput output, String modid) {
+    public ChromaticaDefaultLangProvider(PackOutput output, String modid) {
         super(output, modid, "en_us");
     }
 

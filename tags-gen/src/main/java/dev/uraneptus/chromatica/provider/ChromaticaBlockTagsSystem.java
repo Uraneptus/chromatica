@@ -19,10 +19,10 @@ import java.util.function.Supplier;
 import static net.minecraft.tags.BlockTags.*;
 
 @SuppressWarnings("unused")
-public abstract class TesseraBlockTagsSystem extends BlockTagsProvider {
+public abstract class ChromaticaBlockTagsSystem extends BlockTagsProvider {
     public List<TagKey<Block>> commonTagsUsed = new ArrayList<>();
 
-    public TesseraBlockTagsSystem(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId, ExistingFileHelper existingFileHelper) {
+    public ChromaticaBlockTagsSystem(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId, ExistingFileHelper existingFileHelper) {
         super(output, lookupProvider, modId, existingFileHelper);
     }
 

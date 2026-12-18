@@ -18,7 +18,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 @SuppressWarnings("unused")
-public abstract class TesseraItemTagsSystem extends ItemTagsProvider {
+public abstract class ChromaticaItemTagsSystem extends ItemTagsProvider {
     private static final Map<TagKey<Block>, TagKey<Item>> BLOCK_TO_ITEM_MAPPING = Map.<TagKey<Block>, TagKey<Item>>ofEntries(
             Map.entry(BlockTags.WOOL, ItemTags.WOOL),
             Map.entry(BlockTags.PLANKS, ItemTags.PLANKS),
@@ -82,7 +82,7 @@ public abstract class TesseraItemTagsSystem extends ItemTagsProvider {
 
     protected final List<TagKey<Block>> commonBlockTagsUsed;
 
-    public TesseraItemTagsSystem(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pLookupProvider, TesseraBlockTagsSystem blockTagsSystem, String modId, ExistingFileHelper existingFileHelper) {
+    public ChromaticaItemTagsSystem(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pLookupProvider, ChromaticaBlockTagsSystem blockTagsSystem, String modId, ExistingFileHelper existingFileHelper) {
         super(pOutput, pLookupProvider, blockTagsSystem.contentsGetter(), modId, existingFileHelper);
         this.commonBlockTagsUsed = blockTagsSystem.commonTagsUsed;
     }
@@ -93,7 +93,7 @@ public abstract class TesseraItemTagsSystem extends ItemTagsProvider {
     }
 
     public void addTagsFromBlockProperties(Set<Supplier<Block>> blocks) {
-        var blockList = TesseraBlockTagsSystem.sorted(blocks);
+        var blockList = ChromaticaBlockTagsSystem.sorted(blocks);
         for (Block block : blockList) {
             var item = block.asItem();
             if (item.equals(Items.AIR)) {
