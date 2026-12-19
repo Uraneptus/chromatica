@@ -17,6 +17,7 @@ import java.util.concurrent.CompletableFuture;
 
 import static dev.uraneptus.chromatica.FabricatedConditionsModule.fcId;
 
+//TODO move to a test source set
 public class FabricatedConditionsExampleDataGenerator {
 
     public static void gatherData(GatherDataEvent event) {

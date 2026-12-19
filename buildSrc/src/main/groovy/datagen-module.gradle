@@ -30,11 +30,6 @@ neoForge {
     }
 }
 
-sourceSets.main.resources {
-    srcDir file('src/main/generated/').getAbsolutePath()
-    exclude '.cache/'
-}
-
 base {
     archivesName = "${rootProject.mod_id}-${project.name}"
     version = "${minecraft_version}-${project.version}"
@@ -79,7 +74,7 @@ dependencies {
     if ("${project.requiresBase}".toBoolean()) {
         compileOnly(project(':base-common')) {
             capabilities {
-                requireCapability "$group:$mod_id"
+                requireCapability "$group:$rootProject.mod_id"
             }
         }
     }
