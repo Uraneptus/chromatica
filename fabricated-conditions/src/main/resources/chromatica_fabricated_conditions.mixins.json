@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "dev.uraneptus.chromatica.fabricated_mixin",
+  "package": "dev.uraneptus.chromatica_fabricated_conditions.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AndConditionMixin",

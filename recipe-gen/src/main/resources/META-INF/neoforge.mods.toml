@@ -9,9 +9,6 @@ displayName="${mod_name}" #mandatory
 authors="uraneptus"
 description=''' '''
 
-[[mixins]]
-config="${mod_id}.mixins.json"
-
 [[dependencies.${mod_id}]] #optional
     modId="neoforge" #mandatory
     type="required" #mandatory
