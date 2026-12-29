@@ -7,6 +7,9 @@ import dev.uraneptus.chromatica_model_smithing.smith.blockstate.ChromaticaModula
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -67,5 +70,21 @@ public abstract class ChromaticaBlockStateSystem extends BlockStateProvider impl
                 .nextModel().modelFile(model).rotationY(180)
                 .nextModel().modelFile(model).rotationY(270);
         simpleBlock(block, builder.build());
+    }
+
+    //Checks if the property is present and returns the value
+    public <T extends Comparable<T>> T getPropertyValue(BlockState state, Property<T> property) {
+        if (!state.hasProperty(property)) {
+            throw new IllegalArgumentException("Block {" + state.getBlock() + "} does not contain given Property: " + property.toString());
+        }
+        return state.getValue(property);
+    }
+
+    public int getIntProperty(BlockState state, Property<?> property) {
+        if (!(property instanceof IntegerProperty prop)) {
+            throw new IllegalArgumentException(property + " is not an IntegerProperty");
+        }
+
+        return getPropertyValue(state, prop);
     }
 }

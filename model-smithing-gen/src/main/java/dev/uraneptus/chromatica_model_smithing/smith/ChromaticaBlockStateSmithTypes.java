@@ -1,6 +1,7 @@
 package dev.uraneptus.chromatica_model_smithing.smith;
 
 import dev.uraneptus.chromatica_model_smithing.smith.blockstate.ChromaticaBlockStateSmith;
+import dev.uraneptus.chromatica_model_smithing.smith.blockstate.ChromaticaBlockStateWithPropertySmith;
 import dev.uraneptus.chromatica_model_smithing.smith.blockstate.ChromaticaModularBlockStateSmith;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
@@ -265,29 +266,29 @@ public class ChromaticaBlockStateSmithTypes {
 
 
     /**
-     * Generates a crop block model, used by wheat and whatnot.
+     * Generates a crop block model, based on the provided int property.
      */
-    public static ChromaticaBlockStateSmith<CropBlock> CROP_MODEL_BLOCK = new ChromaticaBlockStateSmith<>(CropBlock.class, ChromaticaItemModelSmithTypes.CROSS_MODEL_ITEM, (block, provider) -> {
+    public static ChromaticaBlockStateWithPropertySmith<Block> CROP_MODEL_BLOCK = new ChromaticaBlockStateWithPropertySmith<>(Block.class, ChromaticaItemModelSmithTypes.CROSS_MODEL_ITEM, (block, property, provider) -> {
         var name = provider.getBlockName(block);
         provider.getVariantBuilder(block).forAllStates(blockState -> {
-            int age = block.getAge(blockState);
-            var agePath = name + "_" + age;
-            var texture = provider.getBlockTexture(agePath);
-            var model = provider.models().crop(agePath, texture);
+            int propertySuffix = provider.getIntProperty(blockState, property);
+            var path = name + "_" + propertySuffix;
+            var texture = provider.getBlockTexture(path);
+            var model = provider.models().crop(path, texture);
             return ConfiguredModel.builder().modelFile(model).build();
         });
     });
 
     /**
-     * Generates a crop block model, used by wheat and whatnot.
+     * Generates cross block models, based on the provided int property.
      */
-    public static ChromaticaBlockStateSmith<CropBlock> CROSS_CROP_MODEL_BLOCK = new ChromaticaBlockStateSmith<>(CropBlock.class, ChromaticaItemModelSmithTypes.CROSS_MODEL_ITEM, (block, provider) -> {
+    public static ChromaticaBlockStateWithPropertySmith<Block> CROSS_MODEL_WITH_AGE_BLOCK = new ChromaticaBlockStateWithPropertySmith<>(Block.class, ChromaticaItemModelSmithTypes.CROSS_MODEL_ITEM, (block, property, provider) -> {
         var name = provider.getBlockName(block);
         provider.getVariantBuilder(block).forAllStates(blockState -> {
-            int age = block.getAge(blockState);
-            var agePath = name + "_" + age;
-            var texture = provider.getBlockTexture(agePath);
-            var model = provider.models().cross(agePath, texture);
+            int propertySuffix = provider.getIntProperty(blockState, property);
+            var path = name + "_" + propertySuffix;
+            var texture = provider.getBlockTexture(path);
+            var model = provider.models().cross(path, texture);
             return ConfiguredModel.builder().modelFile(model).build();
         });
     });

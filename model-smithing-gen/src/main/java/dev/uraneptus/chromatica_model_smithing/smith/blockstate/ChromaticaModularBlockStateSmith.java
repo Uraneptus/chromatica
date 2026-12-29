@@ -1,7 +1,7 @@
 package dev.uraneptus.chromatica_model_smithing.smith.blockstate;
 
-import dev.uraneptus.chromatica_model_smithing.smith.ChromaticaItemModelSmithTypes;
 import dev.uraneptus.chromatica_model_smithing.provider.block.ChromaticaBlockStateSystem;
+import dev.uraneptus.chromatica_model_smithing.smith.ChromaticaItemModelSmithTypes;
 import dev.uraneptus.chromatica_model_smithing.smith.itemmodel.ChromaticaItemModelSmith;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
